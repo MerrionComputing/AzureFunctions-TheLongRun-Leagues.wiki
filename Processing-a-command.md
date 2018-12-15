@@ -8,8 +8,7 @@ These individual steps write their progress to an event stream which underpins t
 
 With the exception of the "parameter validation" type of activity steps, the command handling activity functions would not return any value - instead they return a *ActivityResponse* that is used to log their operation.
 
-`
-public class ActivityResponse
+`public class ActivityResponse
     {
 
         /// <summary>
