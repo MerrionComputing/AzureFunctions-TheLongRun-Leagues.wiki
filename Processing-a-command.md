@@ -6,29 +6,6 @@ This triggers and azure function which, in turn, calls a Durable Function orches
 
 These individual steps write their progress to an event stream which underpins the command execution.  This allows for post-hoc analysis of what the command handler did to perform that command.
 
-With the exception of the "parameter validation" type of activity steps, the command handling activity functions would not return any value - instead they return a *ActivityResponse* that is used to log their operation.
+With the exception of the "parameter validation" type of activity steps, the command handling activity functions would not return any value - instead they return a *ActivityResponse* that is used to log their operation.  This includes a FatalError property which should be used to decide whether to proceed to the next step or not.
 
-`
-public class ActivityResponse
-    {
-        /// <summary>
-        /// The name of the function that was called
-        /// </summary>
-        /// <remarks>
-        /// This is just for logging - it would not be advisable to use this for any 
-        /// branch logic as it is up to the developer to set it correctly
-        /// </remarks>
-        public string FunctionName { get; set; }
-
-        /// <summary>
-        /// A message returned from the activity that can be logged
-        /// </summary>
-        public string Message { get; set; }
-
-        /// <summary>
-        /// The activity had a fatal error and the calling orchestrator should be terminated 
-        /// </summary>
-        public bool FatalError { get; set; }
-
-    }
-`
+Each step is responsible for checking the command event stream to see that it is in a state to which it makes sense to run - for example the validation step needs to check that the command has had its parameters written before running.  
