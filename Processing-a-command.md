@@ -8,6 +8,6 @@ These individual steps write their progress to an event stream which underpins t
 
 ![Command logged in a blob](https://github.com/MerrionComputing/AzureFunctions-TheLongRun-Leagues/blob/master/Images/command-as-logged.PNG)
 
-With the exception of the "parameter validation" type of activity steps, the command handling activity functions would not return any value - instead they return a *ActivityResponse* that is used to log their operation.  This includes a FatalError property which should be used to decide whether to proceed to the next step or not.
+With the exception of the "parameter validation" type of activity steps, the command handling activity functions would not return any value - instead they return a *ActivityResponse* that is used to log their operation.  This includes a `FatalError` property which should be used to decide whether to proceed to the next step or not.
 
 Each step is responsible for checking the command event stream to see that it is in a state to which it makes sense to run - for example the validation step needs to check that the command has had its parameters written before running.  
