@@ -1,5 +1,7 @@
 # Command handler
 
+![Running a command overview](https://github.com/MerrionComputing/AzureFunctions-TheLongRun-Leagues/blob/master/Images/running_a_command.png)
+
 A command request is received by an event grid topic, with the parameters required to perform the command passed in the _data_ parameter.
 
 This triggers and azure function which, in turn, calls a Durable Function orchestrator.  This orchestrator calls each step in the command handling process individually as Durable Function activities.  
