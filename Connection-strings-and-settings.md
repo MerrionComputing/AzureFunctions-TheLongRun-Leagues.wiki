@@ -2,7 +2,7 @@
 
 Because the event streams underlying the entities, command, queries and so on in the system require an azure backing storage (as an AppendBlob, File or Table) they each need a connection string to use.
 
-By default the connection string would be called {domain name}.{entity type name}.ConnectionString - so runners in the runners domain would use the connection string Runners.Runner.ConnectionString.
+By default the connection string would be called **{domain name}.{entity type name}.ConnectionString** - so runners in the runners domain would use the connection string `Runners.Runner.ConnectionString`.
 
 As this would lead to very many connection strings you can also set up a mapping such that multiple domain name/entity type connections map to the same connection string.
 
